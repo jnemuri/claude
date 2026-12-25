@@ -40,14 +40,14 @@ BOX_ACCESS_TOKEN=...      # optional, for book insights
 
 ## Usage
 
-> **A plain `python tools/run_newsletter.py` emails your subscribers immediately.** Use one of the first two commands to review an issue first.
+Nothing is emailed unless you pass `--status confirmed`.
 
 ```bash
 # Write an issue without sending it
 python tools/run_newsletter.py --dry-run
 
-# Save the issue as a draft in Buttondown
-python tools/run_newsletter.py --status draft
+# Save the issue as a draft in Buttondown (default)
+python tools/run_newsletter.py
 
 # Send to all subscribers
 python tools/run_newsletter.py --status confirmed
@@ -79,7 +79,6 @@ Keep `.tmp/newsletter_log.json`. It holds the issue count and the notes that imp
 
 ## Known issues
 
-- **Wrong subject line:** if an article can't be scraped, its headline can replace the newsletter's title in the email subject (`tools/run_newsletter.py`).
 - **Book insights:** the Box lookup can't find the PDFs in its folders.
 - **No open or click tracking:** `workflows/newsletter_improve.md` describes `tools/improve_newsletter.py`, which hasn't been written.
 - **Dry runs use up issue numbers:** each one is logged as an issue.

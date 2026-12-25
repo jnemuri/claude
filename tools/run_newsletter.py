@@ -70,11 +70,11 @@ def main():
     parser = argparse.ArgumentParser(description="Run the weekly newsletter pipeline.")
     parser.add_argument(
         "--dry-run", action="store_true",
-        help="Run all steps except posting to Beehiiv"
+        help="Run all steps except posting to Buttondown"
     )
     parser.add_argument(
-        "--status", default="confirmed", choices=["draft", "confirmed"],
-        help="Beehiiv post status (default: confirmed)"
+        "--status", default="draft", choices=["draft", "confirmed"],
+        help="'draft' saves to Buttondown for review (default); 'confirmed' emails all subscribers"
     )
     args = parser.parse_args()
 
@@ -129,12 +129,12 @@ def main():
                 pass
         # Scrape failed — use Brave search description as fallback content
         description = item.get("description", "").strip()
-        title = item.get("title", "").strip()
+        article_title = item.get("title", "").strip()
         if description and len(description) > 50:
             scraped.append({
                 "url": url,
-                "title": title,
-                "text": f"{title}. {description}",
+                "title": article_title,
+                "text": f"{article_title}. {description}",
                 "source": "brave_snippet",
             })
             print(f"  (used Brave snippet for: {url[:60]}...)")

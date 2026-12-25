@@ -2,6 +2,16 @@
 
 All notable changes to Capital Signal are documented here.
 
+## 2026-12-25
+
+### Changed
+- `run_newsletter.py` now defaults to `--status draft`. Sending to subscribers requires `--status confirmed`, so scheduled jobs must pass it explicitly.
+
+### Fixed
+- **Wrong email subject** — when an article could not be scraped, its headline replaced the newsletter title and was used as the email subject.
+
+---
+
 ## 2026-03-23 — Session 2: Buttondown Migration & Fixes
 
 ### Added
